@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anandamide420.github.io/Psilocybe-natalensis/sitemap.xml

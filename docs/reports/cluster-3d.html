@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psilocybin cluster — coding changes in 3D — Psilocybe natalensis genome project</title>
+<meta name="description" content="Psilocybin biosynthesis cluster (psiD, psiH, psiM, psiT2, psiR) of Psilocybe natalensis: amino-acid substitutions relative to P. cubensis painted on AlphaFold/ESMFold structures in an interactive 3Dmol.js viewer.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Medicinal Genomics">
+<link rel="canonical" href="https://anandamide420.github.io/Psilocybe-natalensis/reports/cluster-3d.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Psilocybe natalensis genome project">
+<meta property="og:title" content="Psilocybin cluster — coding changes in 3D — Psilocybe natalensis genome project">
+<meta property="og:description" content="Psilocybin biosynthesis cluster (psiD, psiH, psiM, psiT2, psiR) of Psilocybe natalensis: amino-acid substitutions relative to P. cubensis painted on AlphaFold/ESMFold structures in an interactive 3Dmol.js viewer.">
+<meta property="og:url" content="https://anandamide420.github.io/Psilocybe-natalensis/reports/cluster-3d.html">
+<meta property="og:image" content="https://anandamide420.github.io/Psilocybe-natalensis/assets/hero_landing.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Psilocybin cluster — coding changes in 3D — Psilocybe natalensis genome project">
+<meta name="twitter:description" content="Psilocybin biosynthesis cluster (psiD, psiH, psiM, psiT2, psiR) of Psilocybe natalensis: amino-acid substitutions relative to P. cubensis painted on AlphaFold/ESMFold structures in an interactive 3Dmol.js viewer.">
+<link rel="icon" href="../assets/mg_logo.png">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f5;--card:#fff;--ink:#16211b;--muted:#5c6b62;--line:#e1e6e1;--brand:#1c8f61;--brand-ink:#0f5c3e;--wash:#eef6f1;--warn:#fff7e6;--warn-line:#f0c36d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1210;--card:#151b18;--ink:#e8efe9;--muted:#98a89e;--line:#243029;--brand:#43c08d;--brand-ink:#7fdcb0;--wash:#16241d;--warn:#2a2416;--warn-line:#7a6326}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand-ink)}
+.topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:1180px;margin:0 auto;padding:8px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.topbar img{height:34px;width:auto}
+.topbar a.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.topbar nav{display:flex;flex-wrap:wrap;gap:4px 6px;margin-left:auto}
+.topbar nav a{padding:4px 10px;border-radius:999px;text-decoration:none;font-size:14px;border:1px solid transparent}
+.topbar nav a:hover{border-color:var(--line)}
+.topbar nav a[aria-current=page]{background:var(--wash);border-color:var(--brand);color:var(--brand-ink)}
+main{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+h1{font-size:30px;line-height:1.25;margin:10px 0 4px}
+h2{font-size:22px;margin:34px 0 10px;padding-top:6px}
+.sub{color:var(--muted);margin:0 0 14px}
+.caption{color:var(--muted);font-size:14px}
+figure{margin:14px 0}
+figure img{max-width:100%;height:auto;border-radius:8px}
+figcaption{color:var(--muted);font-size:14px;margin-top:6px}
+.hero img{display:block;margin:0 auto;max-width:640px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 22px 18px;margin:18px 0}
+.note{background:var(--wash);border-left:4px solid var(--brand);border-radius:6px;padding:10px 14px;margin:14px 0}
+.note.warn{background:var(--warn);border-left-color:var(--warn-line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile .k{color:var(--muted);font-size:13px}.tile .v{font-size:24px;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:12px 0}
+.pcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.pcard:hover{border-color:var(--brand)}
+.pcard strong{color:var(--brand-ink);display:block;margin-bottom:4px}
+.pcard span{font-size:14px;color:var(--muted)}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted)}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+footer{color:var(--muted);font-size:14px;margin-top:36px}
+.reporthead{max-width:1180px;margin:0 auto;padding:18px 18px 6px}
+.reporthead h1{font-size:26px}
+iframe.report{display:block;width:100%;border:0;background:var(--bg)}
+.fullpage{font-size:14px}
+
+body{background:var(--bg)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in"><a class="brand" href="../index.html"><img src="../assets/mg_logo.png" alt="Medicinal Genomics logo"><span><i>P. natalensis</i> genome project</span></a><nav aria-label="Site"><a href="../index.html">Home</a><a href="../reports/cluster-3d.html" aria-current="page">1 · Psilocybin cluster in 3D</a><a href="../reports/trees-assembly.html">2 · Trees &amp; assembly</a><a href="../reports/synteny-karyotype.html">3 · Synteny / karyotype</a><a href="../reports/coding-changes.html">4 · Coding changes (genome-wide)</a><a href="../reports/genome-reanalysis.html">5 · Genome re-analysis</a></nav></div></header>
+<div class="reporthead">
+<h1>Psilocybin cluster — coding changes in 3D</h1>
+
+<p class="caption">Interactive report — the original 3Dmol.js viewer, embedded. Full controls: gene · structure · color mode · superpose · flip · spin · reset · feature/indel toggles.</p>
+<p class="caption fullpage"><a href="cluster3d_standalone.html" target="_blank" rel="noopener">Open this interactive report full page</a> · <a href="../index.html">Back to overview</a></p>
+<noscript><p>Psilocybin biosynthesis cluster (psiD, psiH, psiM, psiT2, psiR) of Psilocybe natalensis: amino-acid substitutions relative to P. cubensis painted on AlphaFold/ESMFold structures in an interactive 3Dmol.js viewer.</p><p><a href="cluster3d_standalone.html">Open the interactive report</a>.</p></noscript>
+</div>
+<iframe class="report" id="report" src="cluster3d_standalone.html" title="Psilocybin cluster — coding changes in 3D" loading="eager"></iframe>
+<script>
+(function(){
+  var f=document.getElementById('report');
+  function fit(){
+    try{
+      var d=f.contentDocument; if(!d||!d.documentElement) return;
+      var h=Math.max(d.documentElement.scrollHeight, d.body?d.body.scrollHeight:0);
+      if(h>200) f.style.height=(h+24)+'px';
+    }catch(e){}
+  }
+  f.style.height='1500px';
+  f.addEventListener('load',function(){fit(); setTimeout(fit,800); setTimeout(fit,2500);
+    try{ new ResizeObserver(fit).observe(f.contentDocument.body); }catch(e){}
+    try{ f.contentDocument.addEventListener('click',function(){setTimeout(fit,300);}); }catch(e){}
+  });
+  window.addEventListener('resize',fit);
+})();
+</script>
+</body>
+</html>
